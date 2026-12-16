@@ -58,6 +58,8 @@ span[lang] { white-space: nowrap; }  /* language names never break in the middle
 .nav-links a { padding: 6px 13px; border: 2px solid transparent; border-radius: 999px; color: var(--soft); font-size: 15px; font-weight: 700; text-decoration: none; }
 .nav-links a:hover { border-color: var(--rule); background: var(--card); color: var(--ink); }
 .nav-links a[aria-current="page"] { border-color: var(--line-ink); background: var(--card); color: var(--ink); }
+.nav-links a.lang { margin-left: 6px; border-color: var(--rule); border-style: dashed; color: var(--ink); }  /* the other language */
+.nav-links a.lang:hover { border-style: solid; }
 
 /* ---------- Buttons and pills (chunky outlined, like the app's buttons) ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 22px; border: 2px solid var(--line-ink); border-radius: 999px; background: var(--card); box-shadow: 0 4px 0 var(--line-ink); color: var(--ink); font-size: 17px; font-weight: 700; text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
@@ -79,6 +81,7 @@ span[lang] { white-space: nowrap; }  /* language names never break in the middle
 .hero-art { display: grid; place-items: center; padding: 48px 36px; border-left: 2px solid var(--line-ink); background-color: var(--wood);
   background-image: repeating-linear-gradient(92deg, rgba(110, 75, 51, .07) 0 2px, transparent 2px 19px), repeating-linear-gradient(88deg, rgba(255, 249, 238, .12) 0 1px, transparent 1px 41px); }
 .hero-art .sheet { width: min(330px, 100%); transform: rotate(2deg); }
+.hero-art .phone { width: min(290px, 100%); }
 
 /* A page of the app, shown as a sheet of paper */
 .sheet { margin: 0; border-radius: 6px; box-shadow: 0 2px 0 rgba(59, 54, 51, .25), 0 16px 30px rgba(59, 54, 51, .22); }
@@ -114,7 +117,7 @@ span[lang] { white-space: nowrap; }  /* language names never break in the middle
 .feature-text h3 { font-size: clamp(27px, 3.4vw, 36px); }
 .feature-text p { margin-top: 14px; color: var(--soft); font-size: 18px; }
 .feature-text .small { font-size: 15px; }
-.shelf-card { width: 100%; max-width: 520px; margin: 0; overflow: hidden; border: 2px solid var(--line-ink); border-radius: 26px; background: var(--cream); box-shadow: 0 6px 0 var(--shadow); }
+.shot-card { width: 100%; max-width: 520px; margin: 0; overflow: hidden; border: 2px solid var(--line-ink); border-radius: 26px; background: var(--cream); box-shadow: 0 6px 0 var(--shadow); }
 .ticks { margin: 18px 0 0; padding: 0; list-style: none; }
 .ticks li { position: relative; padding-left: 30px; color: var(--ink-2); }
 .ticks li + li { margin-top: 8px; }
@@ -211,6 +214,7 @@ span[lang] { white-space: nowrap; }  /* language names never break in the middle
 .lost img { width: min(420px, 100%); margin: 0 auto 24px; }
 .lost .updated { margin-top: 12px; }
 .lost .btn { margin-top: 26px; }
+.lost .btn + .updated { margin-top: 22px; }
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 960px) {
@@ -230,6 +234,8 @@ span[lang] { white-space: nowrap; }  /* language names never break in the middle
   .site-header { padding: 8px 0 4px; }
   .nav-links { width: 100%; margin-left: -13px; }
   .nav-links a { padding: 5px 13px; }
+  .nav { position: relative; }
+  .nav-links a.lang { position: absolute; top: 1px; right: 0; margin-left: 0; }  /* sits beside the brand, so the nav keeps one row */
   .hero-card { border-radius: 24px; }
   .hero-text { padding: 36px 20px 32px 52px;
     background-image: linear-gradient(90deg, transparent 34px, var(--margin-red) 34px, var(--margin-red) 36px, transparent 36px),

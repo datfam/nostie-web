@@ -9,6 +9,8 @@ Deploy thẳng thư mục gốc lên GitHub Pages, chạy ở gốc tên miền 
   tính năng kèm ảnh app (kệ sổ, trang viết, mẫu trang, lịch, mặt bàn), 8 ô tiện ích nhỏ, Free vs Pro (không ghi giá), cam kết riêng tư.
 - `support/index.html`: FAQ (thẻ `details`) + email. Đây là “Support URL” trên App Store.
 - `privacy/index.html`, `terms/index.html`: Privacy Policy và Terms of Use.
+- `vi/index.html`, `vi/support/`, `vi/privacy/`, `vi/terms/`: bản tiếng Việt của 4 trang trên (viết lại cho tự nhiên, không dịch từng chữ).
+  Privacy và Terms tiếng Việt có ghi: nếu khác bản tiếng Anh thì bản tiếng Anh được dùng.
 - `404.html`: GitHub Pages trả trang này cho mọi địa chỉ không có, ở mọi độ sâu (ví dụ `/foo/bar/`).
   Vì vậy riêng trang này dùng đường dẫn bắt đầu bằng `/` (`/privacy/`, `/assets/...`), không cần script hay `<base>`.
 - `assets/css/site.css`: toàn bộ giao diện. Màu lấy từ `Shared/Design/` của app (kem `#F5EFE3`, giấy `#F3EAD7`, mực `#2B2420`,
@@ -16,10 +18,14 @@ Deploy thẳng thư mục gốc lên GitHub Pages, chạy ở gốc tên miền 
   serif cho tiêu đề, monospace cho nhãn nhỏ (giống chữ máy đánh chữ trong app).
 - `assets/img/`:
   - icon `favicon-32.png`, `icon-64.png`, `icon-180.png`, `icon-512.png` (thu nhỏ từ `AppIcon.png` của app);
-  - `og.png`: ảnh khi chia sẻ link, 1200×630;
-  - `screens/`: ảnh app (JPEG): `page-en-1`, `page-en-7` (trang nhật ký mẫu tiếng Anh), `shelf-en` (phần trên của kệ),
-    `templates-en` (mẫu Weekly), `calendar-en`;
-  - `art/`: `how-1/2/3-en`, `pro-en` (tranh Thỏ cắt từ màn onboarding), `desk-*` (9 mẫu mặt bàn).
+  - `og.png` (tiếng Anh) và `og-vi.png` (tiếng Việt): ảnh khi chia sẻ link, 1200×630;
+  - `screens/` (JPEG):
+    - tiếng Anh: `page-en-1` (trang nhật ký mẫu ở hero), `page-en-7` (nửa dưới một trang), `shelf-en` (phần trên của kệ),
+      `templates-en` (mẫu Ideas), `calendar-en` (lưới lịch);
+    - tiếng Việt: `reader-vi` (sổ đang mở trên nền vải chàm, ở hero), `page-vi-2` (nửa dưới một trang), `shelf-vi`,
+      `templates-vi` (mẫu Đồ mang theo), `calendar-vi` (lưới lịch, bàn đêm);
+  - `art/`: `how-1-en` (dùng chung cho cả hai thứ tiếng vì giống hệt), `how-2/3-en|vi`, `pro-en|vi` (tranh Thỏ cắt từ màn onboarding),
+    `desk-*` (9 mẫu mặt bàn).
 - `CNAME` (`nostie.xyz`), `.nojekyll`, `robots.txt`, `sitemap.xml`.
 
 Các trang thường dùng đường dẫn tương đối (`../privacy/`). Chỉ `canonical`, `og:url`, `og:image`, JSON-LD, `robots.txt` và
@@ -30,18 +36,27 @@ App mở các địa chỉ này (đã điền trong `Nostie/App/AppConfig.swift`
 - https://nostie.xyz/terms/
 - https://nostie.xyz/support/
 
+Bản tiếng Việt: https://nostie.xyz/vi/, /vi/support/, /vi/privacy/, /vi/terms/.
+
+## Hai thứ tiếng
+- Mỗi trang tiếng Anh có link “Tiếng Việt” ở thanh trên, mỗi trang tiếng Việt có link “English”, trỏ thẳng tới trang tương ứng.
+  Không dùng JavaScript, không tự chuyển theo ngôn ngữ trình duyệt.
+- `<head>` của cả 8 trang có `hreflang` en / vi / x-default (x-default là bản tiếng Anh); `sitemap.xml` ghi lại các cặp này.
+- Sửa nội dung một trang thì sửa cả bản còn lại, và đổi ngày “Last updated” / “Cập nhật lần cuối” ở cả hai.
+- App hiện luôn mở link tiếng Anh (`AppConfig`); muốn app tiếng Việt mở bản `/vi/` thì phải sửa app.
+
 ## Xem thử
 ```bash
 python3 -m http.server 8080
 ```
-Chạy trong thư mục gốc của repo, rồi mở http://localhost:8080. (Server của Python không trả `404.html` cho địa chỉ lạ;
+Chạy trong thư mục gốc của repo, rồi mở http://localhost:8080 (bản tiếng Việt: http://localhost:8080/vi/). (Server của Python không trả `404.html` cho địa chỉ lạ;
 muốn xem trang 404 thì mở thẳng http://localhost:8080/404.html.)
 
 ## Cần sửa gì
 - **Khi app lên App Store:** trong `index.html` thay hai viên “Coming soon on the App Store” (hero và cuối trang) bằng
   badge chính thức của Apple + link app (đã để sẵn comment chỗ cần thay). Lưu file badge vào `assets/img/` (web không tải gì từ ngoài),
   và thêm `<meta name="apple-itunes-app" content="app-id=…">` vào `<head>`.
-- **Email liên hệ:** `datfam05@gmail.com`, có trong cả 5 trang HTML. Đổi email thì tìm và thay ở tất cả, và ở `AppConfig.supportEmail`.
+- **Email liên hệ:** `datfam05@gmail.com`, có trong cả 9 trang HTML. Đổi email thì tìm và thay ở tất cả, và ở `AppConfig.supportEmail`.
 - **Privacy / Terms:** sửa nội dung thì đổi luôn dòng “Last updated …” và `lastmod` trong `sitemap.xml`.
   Privacy phải khớp với app và với mục App Privacy trên App Store Connect: Firebase Analytics (đúng danh sách sự kiện trong
   `NostieAnalytics.swift`), RevenueCat (ID ẩn danh + app-instance ID của Firebase), iCloud CloudKit (kho riêng), ảnh qua picker,
@@ -55,8 +70,13 @@ muốn xem trang 404 thì mở thẳng http://localhost:8080/404.html.)
 - Thu về rộng 720–750px, JPEG progressive chất lượng ~0,72–0,82, mỗi file ≤ ~180 KB. Máy không có `cwebp` nên hiện chỉ dùng JPEG.
 - Tranh Thỏ: cắt phần tranh (y 470–1150, rộng 880) của ảnh `onboarding-N-440-en.png`; nền tranh đúng màu kem `#F5EFE3` của web.
   Chỉ dùng tranh Thỏ render từ app; không vẽ Thỏ khác.
+- Tránh ảnh lộ năm hay tháng (dấu ngày trên trang, tiêu đề lịch, “Week 50 · Dec 7–13”), để web không trông cũ đi:
+  trang có dấu ngày thì cắt lấy nửa dưới, lịch thì chỉ lấy lưới ngày, mẫu trang thì chọn mẫu không có ngày (Ideas, Đồ mang theo),
+  kệ tiếng Việt cắt bỏ gáy “Vol. 1 2026”. Còn sót: trang hero tiếng Anh (`page-en-1`, “DEC 9, 2026”, chưa có trang mẫu nào
+  không có dấu ngày) và dấu “16.12.26” rất nhỏ trên tranh onboarding.
 - Không dùng ảnh có thẻ “câu hỏi hôm nay” trên kệ (tính năng đang bỏ), ảnh có giá tiền, hay ảnh có ảnh chụp của người khác cần ghi nguồn.
-- `og.png`: dựng bằng một trang HTML 1200×630 (icon + chữ “Nostie” + ảnh `page-en-1` trên mặt bàn gỗ), chụp bằng Chrome headless.
+- `og.png`, `og-vi.png`: dựng bằng một trang HTML 1200×630 (icon + chữ “Nostie” + câu giới thiệu + `page-en-7` hoặc `page-vi-2`
+  trên mặt bàn gỗ), chụp bằng Chrome headless.
 
 ## Nối tên miền nostie.xyz
 
