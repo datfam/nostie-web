@@ -1,12 +1,12 @@
 # nostie.xyz
 
-Website tĩnh của Nostie (app sổ tay cho iPhone): trang giới thiệu, Help & Support, Privacy Policy, Terms of Use.
+Website tĩnh của Nostie (app sổ tay cho iPhone và iPad): trang giới thiệu, Help & Support, Privacy Policy, Terms of Use.
 Không có bước build: HTML + một file CSS, không JavaScript, không tải gì từ bên ngoài (không font, CDN hay analytics).
 Deploy thẳng thư mục gốc lên GitHub Pages, chạy ở gốc tên miền `https://nostie.xyz/`.
 
 ## Cấu trúc
 - `index.html`: trang chủ. Hero (trang giấy kẻ dòng + trang nhật ký trên mặt bàn gỗ), 3 bước (tranh Thỏ từ onboarding),
-  tính năng kèm ảnh app (kệ sổ, trang viết, mẫu trang, lịch, mặt bàn), 8 ô tiện ích nhỏ, Free vs Pro (không ghi giá), cam kết riêng tư.
+  tính năng kèm ảnh app (kệ sổ, trang viết, iPad và Apple Pencil, mẫu trang, lịch, mặt bàn), 8 ô tiện ích nhỏ, Free vs Pro (không ghi giá), cam kết riêng tư.
 - `support/index.html`: FAQ (thẻ `details`) + email. Đây là “Support URL” trên App Store.
 - `privacy/index.html`, `terms/index.html`: Privacy Policy và Terms of Use.
 - `vi/index.html`, `vi/support/`, `vi/privacy/`, `vi/terms/`: bản tiếng Việt của 4 trang trên (viết lại cho tự nhiên, không dịch từng chữ).
@@ -21,9 +21,9 @@ Deploy thẳng thư mục gốc lên GitHub Pages, chạy ở gốc tên miền 
   - `og.png` (tiếng Anh) và `og-vi.png` (tiếng Việt): ảnh khi chia sẻ link, 1200×630;
   - `screens/` (JPEG):
     - tiếng Anh: `page-en-1` (trang nhật ký mẫu ở hero), `page-en-7` (nửa dưới một trang), `shelf-en` (phần trên của kệ),
-      `templates-en` (mẫu Ideas), `calendar-en` (lưới lịch);
+      `templates-en` (mẫu Ideas), `calendar-en` (lưới lịch), `pencil-en` (iPad);
     - tiếng Việt: `reader-vi` (sổ đang mở trên nền vải chàm, ở hero), `page-vi-2` (nửa dưới một trang), `shelf-vi`,
-      `templates-vi` (mẫu Đồ mang theo), `calendar-vi` (lưới lịch, bàn đêm);
+      `templates-vi` (mẫu Đồ mang theo), `calendar-vi` (lưới lịch, bàn đêm), `pencil-vi` (iPad; hai ảnh `pencil-*` cắt từ ảnh 02 của bộ ảnh iPad trên App Store);
   - `art/`: `how-1-en` (dùng chung cho cả hai thứ tiếng vì giống hệt), `how-2/3-en|vi`, `pro-en|vi` (tranh Thỏ cắt từ màn onboarding),
     `desk-*` (9 mẫu mặt bàn).
 - `CNAME` (`nostie.xyz`), `.nojekyll`, `robots.txt`, `sitemap.xml`.
@@ -58,13 +58,15 @@ muốn xem trang 404 thì mở thẳng http://localhost:8080/404.html.)
   (Safari trên iPhone tự hiện thanh mở App Store). Thẻ này chỉ có ở hai trang chủ, vì app mở thẳng Privacy, Terms, Support.
   Nút là của web, không phải badge của Apple. Muốn dùng badge thì lưu file vào `assets/img/`, không lấy thẳng từ máy chủ Apple:
   Privacy hứa web không dùng nội dung từ trang khác.
+- **Chú thỏ không có tên:** web chỉ gọi là “a little bunny”, “the bunny”, “chú thỏ” (DAT). Còn sót tên “Thỏ” trong Terms (hai thứ tiếng).
 - **Email liên hệ:** `datfam05@gmail.com`, có trong cả 9 trang HTML. Đổi email thì tìm và thay ở tất cả, và ở `AppConfig.supportEmail`.
 - **Privacy / Terms:** sửa nội dung thì đổi luôn dòng “Last updated …” và `lastmod` trong `sitemap.xml`.
   Privacy phải khớp với app và với mục App Privacy trên App Store Connect: Firebase Analytics (đúng danh sách sự kiện trong
   `NostieAnalytics.swift`), RevenueCat (ID ẩn danh + app-instance ID của Firebase), iCloud CloudKit (kho riêng), ảnh qua picker,
   camera để quét, Face ID, thông báo local. Thêm SDK, sự kiện analytics hay quyền mới thì phải sửa Privacy trước khi nộp bản đó.
   Privacy hứa giữ dữ liệu analytics tối đa **14 tháng**: nhớ đặt Firebase → Admin → Data Settings → Data retention = 14 months.
-- **Free vs Pro:** cố ý không ghi giá (giá khác nhau theo quốc gia). Đổi quyền lợi Pro trong app thì sửa danh sách ở `#pro`.
+- **Free vs Pro:** cố ý không ghi giá (giá khác nhau theo quốc gia). Đổi quyền lợi Pro trong app thì sửa danh sách ở `#pro` của cả hai trang chủ
+  (khớp với bảng “Miễn phí / Pro” ở phần 15 của `NOSTIE_SPEC.md`; viết lại theo bản 1.4.0 ngày 2026-12-24).
   Hiện không có dùng thử; Terms viết “nếu có dùng thử” nên bật dùng thử sau này không cần sửa.
 
 ## Làm lại ảnh
