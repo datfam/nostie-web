@@ -53,9 +53,11 @@ Chạy trong thư mục gốc của repo, rồi mở http://localhost:8080 (bả
 muốn xem trang 404 thì mở thẳng http://localhost:8080/404.html.)
 
 ## Cần sửa gì
-- **Khi app lên App Store:** trong `index.html` thay hai viên “Coming soon on the App Store” (hero và cuối trang) bằng
-  badge chính thức của Apple + link app (đã để sẵn comment chỗ cần thay). Lưu file badge vào `assets/img/` (web không tải gì từ ngoài),
-  và thêm `<meta name="apple-itunes-app" content="app-id=…">` vào `<head>`.
+- **Link App Store:** nút `.btn-store` có ở hero và cuối trang của `index.html` (`https://apps.apple.com/app/id6847521157`) và
+  `vi/index.html` (`https://apps.apple.com/vn/app/id6847521157`), kèm `downloadUrl` trong JSON-LD và thẻ `apple-itunes-app`
+  (Safari trên iPhone tự hiện thanh mở App Store). Thẻ này chỉ có ở hai trang chủ, vì app mở thẳng Privacy, Terms, Support.
+  Nút là của web, không phải badge của Apple. Muốn dùng badge thì lưu file vào `assets/img/`, không lấy thẳng từ máy chủ Apple:
+  Privacy hứa web không dùng nội dung từ trang khác.
 - **Email liên hệ:** `datfam05@gmail.com`, có trong cả 9 trang HTML. Đổi email thì tìm và thay ở tất cả, và ở `AppConfig.supportEmail`.
 - **Privacy / Terms:** sửa nội dung thì đổi luôn dòng “Last updated …” và `lastmod` trong `sitemap.xml`.
   Privacy phải khớp với app và với mục App Privacy trên App Store Connect: Firebase Analytics (đúng danh sách sự kiện trong
